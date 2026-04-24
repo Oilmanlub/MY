@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  username  String   @unique
+  createdAt DateTime @default(now())
+  devices   Device[]
+  callLogs  CallLog[]
+}
+
+model Device {
+  id            String   @id @default(uuid())
+  token         String   @unique
+  pairingSecret String?  // Optional during migration, will be required for Pro Max
+  name          String
+  userId        String
+  user          User     @relation(fields: [userId], references: [id])
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model CallLog {
+  id          String   @id @default(uuid())
+  phoneNumber String
+  status      String
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  createdAt   DateTime @default(now())
+}

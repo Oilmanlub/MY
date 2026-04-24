@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -0.01em;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Premium Mesh Gradient Background (Pro Max Dark) */
+.mesh-gradient {
+  background-color: #000000;
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(215, 60%, 15%, 1) 0, transparent 60%), 
+    radial-gradient(at 100% 0%, hsla(230, 60%, 20%, 1) 0, transparent 60%),
+    radial-gradient(at 50% 100%, hsla(220, 50%, 10%, 1) 0, transparent 60%),
+    radial-gradient(at 0% 100%, hsla(240, 40%, 15%, 1) 0, transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Base Glassmorphism Overlay */
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+.glass-sidebar {
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(40px) saturate(150%);
+  -webkit-backdrop-filter: blur(40px) saturate(150%);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Interactive Components */
+.dial-button {
+  @apply flex flex-col items-center justify-center rounded-full transition-all duration-300;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+}
+
+.dial-button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+  @apply scale-105;
+}
+
+.dial-button:active:not(:disabled) {
+  @apply scale-95 opacity-80;
+}
+
+.apple-button-primary {
+  background: linear-gradient(135deg, #007aff 0%, #00c6ff 100%);
+  color: white;
+  border-radius: 20px;
+  font-weight: 700;
+  box-shadow: 0 10px 20px rgba(0, 122, 255, 0.2);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.apple-button-primary:hover:not(:disabled) {
+  transform: scale(1.02);
+  box-shadow: 0 15px 30px rgba(0, 122, 255, 0.3);
+}
+
+/* Custom Performance Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  transition: all 0.3s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Animations */
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 3s infinite ease-in-out;
+}
